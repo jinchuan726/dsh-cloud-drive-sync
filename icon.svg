@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <!--
+    dsh-cloud-drive-sync 图标 —— 云 + 上传箭头。
+    遵守 dsh-doc/references/artwork.md：
+      · 36×36 画布，主体落在 18–22 单位内（这里主体 x:7..29 / y:9..28）
+      · 不画 tile / 背景方块（Plugin Manager 自己画底）
+      · 纯平涂描边，无 glow / 阴影 / 渐变 / 高光
+      · 无 <style>、无脚本、无动画、无文字
+      · 描边色走 currentColor，亮暗主题各自生效
+  -->
+  <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12.6 25.4h12.2a4.9 4.9 0 0 0 .5-9.77 7.3 7.3 0 0 0-13.93-1.6 4.6 4.6 0 0 0 1.23 9.1Z"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 28.6v-7.4"/>
+    <path d="M15.1 24.2 18 21.2l2.9 3"/>
+  </g>
+</svg>

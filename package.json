@@ -1,0 +1,88 @@
+{
+  "name": "dsh-cloud-drive-sync",
+  "version": "0.5.0",
+  "private": false,
+  "type": "module",
+  "main": "index.js",
+  "description": "Back up your DSH persona, recent sessions and key config to Wopan (China Unicom) cloud storage, on a daily schedule or on demand.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "wopan",
+    "联通云盘",
+    "backup",
+    "windows"
+  ],
+  "homepage": "https://github.com/jinchuan726/dsh-cloud-drive-sync#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinchuan726/dsh-cloud-drive-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jinchuan726/dsh-cloud-drive-sync/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "wopan": "./bin/wopan.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "bin",
+    "lib",
+    "locale",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "dsh": ">=0.1.7-rc.1",
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node lib/selfcheck.mjs && node lib/clientcheck.mjs && node lib/mockctx.mjs && node lib/packcheck.mjs && node lib/merge.test.mjs && node lib/synccheck.mjs",
+    "doctor": "node lib/doctor.mjs",
+    "mock": "node lib/mockctx.mjs",
+    "client": "node lib/clientcheck.mjs",
+    "pack": "node lib/packcheck.mjs",
+    "plan": "node bin/wopan.mjs plan",
+    "backup": "node bin/wopan.mjs backup",
+    "sync-check": "node lib/synccheck.mjs"
+  },
+  "license": "MIT"
+}

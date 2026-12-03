@@ -1,0 +1,10 @@
+# dsh-cloud-drive-sync 的 loader 补丁。
+#
+# `id` 必须等于插件的命名空间名（`cloud-drive-sync`）：
+# DSH 的 settings.update() 按 loader entry 的 id 找命名空间，id 对不上时
+# 设置页写配置会抛 "Plugin entry … has no volatile fields"。
+- insert:
+    - id: cloud-drive-sync
+      name: dsh-cloud-drive-sync
+      config:
+        enabled: true

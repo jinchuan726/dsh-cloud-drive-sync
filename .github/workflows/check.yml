@@ -1,0 +1,57 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        node: [18, 20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 插件本身零依赖，不装任何东西也能跑完所有检查 ——
+      # 依赖全部来自宿主树，本地拿不到时会退到等价实现。
+      - name: 静态自检（manifest / locale / 导出 / 白名单 / 硬编码路径）
+        run: node lib/selfcheck.mjs
+
+      - name: 客户端自检（factory 可执行、面板注册、样式清理）
+        run: node lib/clientcheck.mjs
+
+      - name: 假 ctx 激活测试（工具重名、effect cleanup）
+        run: node lib/mockctx.mjs
+
+      - name: 打包白名单演算
+        run: node lib/packcheck.mjs
+
+      - name: 三方合并单测（17 用例）
+        run: node lib/merge.test.mjs
+
+      - name: 语法检查
+        run: |
+          node --check index.js
+          node --check client.js
+          node --check bin/wopan.mjs
+          for f in lib/*.mjs; do node --check "$f"; done
+        shell: bash
+
+      # 不联网、不登录：用内部 stub client 走完整备份流程
+      - name: 备份演练（dry-run）
+        run: node bin/wopan.mjs backup --dry-run
+        shell: bash
+
+      # 同步需要真实云盘，CI 里只跑不联网的部分：目录清单展开
+      - name: 同步范围清单（不联网）
+        run: node lib/synccheck.mjs
+        shell: bash

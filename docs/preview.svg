@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" fill="none">
+  <!--
+    dsh-cloud-drive-sync 功能预览图（DETAIL 文档用）。
+    规矩（dsh-doc/references/plugin-details.md）：640×300、重要内容距边 ≥32、不用 <text>。
+    所以这里画的是面板的"骨架"：三张卡片、状态点、进度条、日志块，不画任何文字。
+    颜色用中性灰阶，亮暗主题下都能看；不依赖 currentColor（DETAIL 是独立图片）。
+  -->
+  <rect x="32" y="32" width="576" height="236" rx="12" fill="#f7f8fa" stroke="#e3e5ea"/>
+
+  <!-- 卡片 1：账号 -->
+  <rect x="48" y="48" width="256" height="96" rx="8" fill="#ffffff" stroke="#e3e5ea"/>
+  <circle cx="66" cy="68" r="4" fill="#1a9e5c"/>
+  <rect x="78" y="65" width="52" height="6" rx="3" fill="#c8ccd4"/>
+  <rect x="62" y="84" width="34" height="5" rx="2.5" fill="#dfe2e8"/>
+  <rect x="102" y="84" width="86" height="5" rx="2.5" fill="#b9bec8"/>
+  <rect x="62" y="100" width="34" height="5" rx="2.5" fill="#dfe2e8"/>
+  <rect x="102" y="98" width="150" height="8" rx="4" fill="#eceef2"/>
+  <rect x="102" y="98" width="62" height="8" rx="4" fill="#3b82f6"/>
+  <rect x="62" y="120" width="34" height="5" rx="2.5" fill="#dfe2e8"/>
+  <rect x="102" y="120" width="58" height="5" rx="2.5" fill="#b9bec8"/>
+
+  <!-- 卡片 2：备份 -->
+  <rect x="320" y="48" width="272" height="96" rx="8" fill="#ffffff" stroke="#e3e5ea"/>
+  <circle cx="338" cy="68" r="4" fill="#1a9e5c"/>
+  <rect x="350" y="65" width="66" height="6" rx="3" fill="#c8ccd4"/>
+  <rect x="334" y="86" width="64" height="18" rx="6" fill="#3b82f6"/>
+  <rect x="340" y="92" width="36" height="6" rx="3" fill="#ffffff" opacity="0.85"/>
+  <rect x="408" y="90" width="10" height="10" rx="2" fill="#ffffff" stroke="#c8ccd4"/>
+  <rect x="424" y="92" width="48" height="6" rx="3" fill="#dfe2e8"/>
+  <rect x="334" y="116" width="242" height="16" rx="5" fill="#f2f4f7" stroke="#e9ebef"/>
+  <rect x="341" y="121" width="120" height="6" rx="3" fill="#cfd4dc"/>
+
+  <!-- 卡片 3：设置 -->
+  <rect x="48" y="160" width="544" height="92" rx="8" fill="#ffffff" stroke="#e3e5ea"/>
+  <rect x="64" y="176" width="60" height="6" rx="3" fill="#c8ccd4"/>
+  <rect x="470" y="174" width="26" height="12" rx="6" fill="#3b82f6"/>
+  <circle cx="490" cy="180" r="4.5" fill="#ffffff"/>
+  <rect x="64" y="198" width="44" height="6" rx="3" fill="#dfe2e8"/>
+  <rect x="120" y="194" width="40" height="14" rx="5" fill="#f2f4f7" stroke="#e3e5ea"/>
+  <rect x="168" y="198" width="6" height="6" rx="3" fill="#cfd4dc"/>
+  <rect x="182" y="194" width="40" height="14" rx="5" fill="#f2f4f7" stroke="#e3e5ea"/>
+  <rect x="64" y="220" width="44" height="6" rx="3" fill="#dfe2e8"/>
+  <rect x="120" y="216" width="40" height="14" rx="5" fill="#f2f4f7" stroke="#e3e5ea"/>
+  <rect x="64" y="240" width="44" height="6" rx="3" fill="#dfe2e8"/>
+  <rect x="120" y="236" width="120" height="14" rx="5" fill="#f2f4f7" stroke="#e3e5ea"/>
+
+  <!-- 云端同步示意 -->
+  <g stroke="#9aa2b1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 214h16"/>
+    <path d="M288 210l4 4-4 4"/>
+  </g>
+  <g stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M312 226h20a6 6 0 0 0 .6-11.96 8.9 8.9 0 0 0-17-1.96A5.6 5.6 0 0 0 312 226Z"/>
+    <path d="M322 232v-9"/>
+    <path d="M318.6 226.6 322 223l3.4 3.6"/>
+  </g>
+</svg>
